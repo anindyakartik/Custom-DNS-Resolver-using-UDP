@@ -1,0 +1,96 @@
+2026-05-03 16:34:32,816 [INFO] dns_resolver: Resolving google.com (A) via 8.8.8.8…
+2026-05-03 16:34:32,829 [DEBUG] dns_resolver: Built query id=0x24DC for google.com A
+2026-05-03 16:34:32,829 [DEBUG] dns_resolver: Query packet (hex): 24dc0100000100000000000006676f6f676c6503636f6d0000010001
+2026-05-03 16:34:32,879 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:34:32,885 [DEBUG] dns_resolver: Received 44 bytes from 8.8.8.8
+2026-05-03 16:34:32,885 [DEBUG] dns_resolver: Response packet (hex): 24dc8180000100010000000006676f6f676c6503636f6d0000010001c00c000100010000004100048efbdc6e
+2026-05-03 16:34:32,885 [DEBUG] dns_resolver: [CACHE STORE] google.com A TTL=65s
+2026-05-03 16:34:32,885 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:34:42,835 [INFO] dns_resolver: Resolving gmail.com (MX) via 8.8.8.8…
+2026-05-03 16:34:42,836 [DEBUG] dns_resolver: Built query id=0x187E for gmail.com MX
+2026-05-03 16:34:42,836 [DEBUG] dns_resolver: Query packet (hex): 187e0100000100000000000005676d61696c03636f6d00000f0001
+2026-05-03 16:34:42,836 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:34:42,839 [DEBUG] dns_resolver: Received 150 bytes from 8.8.8.8
+2026-05-03 16:34:42,840 [DEBUG] dns_resolver: Response packet (hex): 187e8180000100050000000005676d61696c03636f6d00000f0001c00c000f00010000068f0020001e04616c74330d676d61696c2d736d74702d696e016c06676f6f676c65c012c00c000f00010000068f00040005c02ec00c000f00010000068f0009002804616c7434c02ec00c000f00010000068f0009001404616c7432c02ec00c000f00010000068f0009000a04616c7431c02e
+2026-05-03 16:34:42,840 [DEBUG] dns_resolver: [CACHE STORE] gmail.com MX TTL=1679s
+2026-05-03 16:34:42,841 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:34:46,036 [INFO] dns_resolver: Resolving google.com (AAAA) via 8.8.8.8…
+2026-05-03 16:34:46,036 [DEBUG] dns_resolver: Built query id=0xA773 for google.com AAAA
+2026-05-03 16:34:46,036 [DEBUG] dns_resolver: Query packet (hex): a7730100000100000000000006676f6f676c6503636f6d00001c0001
+2026-05-03 16:34:46,036 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:34:46,067 [DEBUG] dns_resolver: Received 56 bytes from 8.8.8.8
+2026-05-03 16:34:46,067 [DEBUG] dns_resolver: Response packet (hex): a7738180000100010000000006676f6f676c6503636f6d00001c0001c00c001c0001000000960010240468004007082f000000000000200e
+2026-05-03 16:34:46,067 [DEBUG] dns_resolver: [CACHE STORE] google.com AAAA TTL=150s
+2026-05-03 16:34:46,067 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:34:48,868 [INFO] dns_resolver: Resolving google.com (NS) via 8.8.8.8…
+2026-05-03 16:34:48,869 [DEBUG] dns_resolver: Built query id=0x5731 for google.com NS
+2026-05-03 16:34:48,869 [DEBUG] dns_resolver: Query packet (hex): 57310100000100000000000006676f6f676c6503636f6d0000020001
+2026-05-03 16:34:48,869 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:34:48,875 [DEBUG] dns_resolver: Received 100 bytes from 8.8.8.8
+2026-05-03 16:34:48,875 [DEBUG] dns_resolver: Response packet (hex): 57318180000100040000000006676f6f676c6503636f6d0000020001c00c00020001000026d00006036e7332c00cc00c00020001000026d00006036e7334c00cc00c00020001000026d00006036e7331c00cc00c00020001000026d00006036e7333c00c
+2026-05-03 16:34:48,875 [DEBUG] dns_resolver: [CACHE STORE] google.com NS TTL=9936s
+2026-05-03 16:34:48,877 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:34:51,625 [INFO] dns_resolver: Resolving google.com (TXT) via 8.8.8.8…
+2026-05-03 16:34:51,625 [DEBUG] dns_resolver: Built query id=0x6E16 for google.com TXT
+2026-05-03 16:34:51,625 [DEBUG] dns_resolver: Query packet (hex): 6e160100000100000000000006676f6f676c6503636f6d0000100001
+2026-05-03 16:34:51,625 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:34:51,649 [DEBUG] dns_resolver: Received 28 bytes from 8.8.8.8
+2026-05-03 16:34:51,650 [DEBUG] dns_resolver: Response packet (hex): 6e168380000100000000000006676f6f676c6503636f6d0000100001
+2026-05-03 16:34:51,650 [WARNING] dns_resolver: Response for google.com was TRUNCATED (TC=1). Returning partial data (TCP fallback not implemented).
+2026-05-03 16:34:51,651 [ERROR] dns_resolver: No records found for google.com (TXT)
+2026-05-03 16:34:51,651 [INFO] dns_resolver: Cache stats: {'total_entries': 0, 'expired_entries': 0, 'live_entries': 0}
+2026-05-03 16:35:03,288 [INFO] dns_resolver: Resolving this-domain-does-not-exist-xyz.com (A) via 8.8.8.8…
+2026-05-03 16:35:03,289 [DEBUG] dns_resolver: Built query id=0x3D7A for this-domain-does-not-exist-xyz.com A
+2026-05-03 16:35:03,289 [DEBUG] dns_resolver: Query packet (hex): 3d7a010000010000000000001e746869732d646f6d61696e2d646f65732d6e6f742d65786973742d78797a03636f6d0000010001
+2026-05-03 16:35:03,289 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:35:03,319 [DEBUG] dns_resolver: Received 125 bytes from 8.8.8.8
+2026-05-03 16:35:03,320 [DEBUG] dns_resolver: Response packet (hex): 3d7a818300010000000100001e746869732d646f6d61696e2d646f65732d6e6f742d65786973742d78797a03636f6d0000010001c02b0006000100000384003d01610c67746c642d73657276657273036e657400056e73746c640c766572697369676e2d677273c02b69f72bbf000007080000038400093a8000000384
+2026-05-03 16:35:03,320 [ERROR] dns_resolver: DNS error for this-domain-does-not-exist-xyz.com: Non-existent domain (NXDOMAIN)
+2026-05-03 16:35:03,320 [INFO] dns_resolver: Cache stats: {'total_entries': 0, 'expired_entries': 0, 'live_entries': 0}
+2026-05-03 16:35:07,257 [INFO] dns_resolver: Resolving www.github.com (A) via 8.8.8.8…
+2026-05-03 16:35:07,258 [DEBUG] dns_resolver: Built query id=0x87C6 for www.github.com A
+2026-05-03 16:35:07,258 [DEBUG] dns_resolver: Query packet (hex): 87c601000001000000000000037777770667697468756203636f6d0000010001
+2026-05-03 16:35:07,258 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:35:07,284 [DEBUG] dns_resolver: Received 62 bytes from 8.8.8.8
+2026-05-03 16:35:07,285 [DEBUG] dns_resolver: Response packet (hex): 87c681800001000200000000037777770667697468756203636f6d0000010001c00c0005000100000b2d0002c010c0100001000100000012000414cf4952
+2026-05-03 16:35:07,286 [DEBUG] dns_resolver: [CACHE STORE] www.github.com A TTL=18s
+2026-05-03 16:35:07,287 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:35:12,002 [INFO] dns_resolver: Resolving example.com (TXT) via 8.8.8.8…
+2026-05-03 16:35:12,003 [DEBUG] dns_resolver: Built query id=0xCCB6 for example.com TXT
+2026-05-03 16:35:12,003 [DEBUG] dns_resolver: Query packet (hex): ccb601000001000000000000076578616d706c6503636f6d0000100001
+2026-05-03 16:35:12,004 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:35:12,034 [DEBUG] dns_resolver: Received 98 bytes from 8.8.8.8
+2026-05-03 16:35:12,034 [DEBUG] dns_resolver: Response packet (hex): ccb681800001000200000000076578616d706c6503636f6d0000100001c00c001000010000012c000c0b763d73706631202d616c6cc00c001000010000012c0021205f6b326e31793476773371746234736b6478396537647874393771726d6d7139
+2026-05-03 16:35:12,034 [DEBUG] dns_resolver: [CACHE STORE] example.com TXT TTL=300s
+2026-05-03 16:35:12,034 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
+2026-05-03 16:38:08,460 [INFO] dns_resolver: Resolving google.com (A) via 8.8.8.8…
+2026-05-03 16:38:08,460 [DEBUG] dns_resolver: Built query id=0x1D4C for google.com A
+2026-05-03 16:38:08,460 [DEBUG] dns_resolver: Query packet (hex): 1d4c0100000100000000000006676f6f676c6503636f6d0000010001
+2026-05-03 16:38:08,460 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:38:08,465 [DEBUG] dns_resolver: Received 44 bytes from 8.8.8.8
+2026-05-03 16:38:08,465 [DEBUG] dns_resolver: Response packet (hex): 1d4c8180000100010000000006676f6f676c6503636f6d0000010001c00c00010001000000c900048efbdc6e
+2026-05-03 16:38:08,465 [DEBUG] dns_resolver: [CACHE STORE] google.com A TTL=201s
+2026-05-03 16:38:08,466 [INFO] dns_resolver: Resolving github.com (A) via 8.8.8.8…
+2026-05-03 16:38:08,466 [DEBUG] dns_resolver: Built query id=0x5A79 for github.com A
+2026-05-03 16:38:08,466 [DEBUG] dns_resolver: Query packet (hex): 5a79010000010000000000000667697468756203636f6d0000010001
+2026-05-03 16:38:08,466 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:38:08,524 [DEBUG] dns_resolver: Received 44 bytes from 8.8.8.8
+2026-05-03 16:38:08,524 [DEBUG] dns_resolver: Response packet (hex): 5a79818000010001000000000667697468756203636f6d0000010001c00c000100010000003c000414cf4952
+2026-05-03 16:38:08,525 [DEBUG] dns_resolver: [CACHE STORE] github.com A TTL=60s
+2026-05-03 16:38:08,525 [INFO] dns_resolver: Resolving example.com (A) via 8.8.8.8…
+2026-05-03 16:38:08,525 [DEBUG] dns_resolver: Built query id=0x8F21 for example.com A
+2026-05-03 16:38:08,525 [DEBUG] dns_resolver: Query packet (hex): 8f2101000001000000000000076578616d706c6503636f6d0000010001
+2026-05-03 16:38:08,525 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:38:08,552 [DEBUG] dns_resolver: Received 61 bytes from 8.8.8.8
+2026-05-03 16:38:08,553 [DEBUG] dns_resolver: Response packet (hex): 8f2181800001000200000000076578616d706c6503636f6d0000010001c00c000100010000012c00046814179ac00c000100010000012c0004ac4293f3
+2026-05-03 16:38:08,553 [DEBUG] dns_resolver: [CACHE STORE] example.com A TTL=300s
+2026-05-03 16:38:08,553 [INFO] dns_resolver: Cache stats: {'total_entries': 3, 'expired_entries': 0, 'live_entries': 3}
+2026-05-03 16:38:18,793 [INFO] dns_resolver: Resolving google.com (A) via 8.8.8.8…
+2026-05-03 16:38:18,794 [INFO] dns_resolver: Query packet (hex): 3df40100000100000000000006676f6f676c6503636f6d0000010001
+2026-05-03 16:38:18,794 [DEBUG] dns_resolver: Built query id=0x62A1 for google.com A
+2026-05-03 16:38:18,794 [DEBUG] dns_resolver: Query packet (hex): 62a10100000100000000000006676f6f676c6503636f6d0000010001
+2026-05-03 16:38:18,794 [DEBUG] dns_resolver: Attempt 1/3  ->  8.8.8.8:53
+2026-05-03 16:38:18,798 [DEBUG] dns_resolver: Received 44 bytes from 8.8.8.8
+2026-05-03 16:38:18,799 [DEBUG] dns_resolver: Response packet (hex): 62a18180000100010000000006676f6f676c6503636f6d0000010001c00c000100010000008b00048efbdc6e
+2026-05-03 16:38:18,799 [DEBUG] dns_resolver: [CACHE STORE] google.com A TTL=139s
+2026-05-03 16:38:18,801 [INFO] dns_resolver: Cache stats: {'total_entries': 1, 'expired_entries': 0, 'live_entries': 1}
