@@ -9,11 +9,13 @@ from cache import DNSCache
 from packet_builder import build_query
 
 def setup_logging(verbose: bool = False) -> logging.Logger:
-    # sets up our custom logger. prints to stdout and also keeps a log file.
+    """
+    Initializes standard runtime and verbose logging for the resolver engine.
+    Mirrors stdout debugging and pushes to a local file stream.
+    """
     log = logging.getLogger('dns_resolver')
     log.setLevel(logging.DEBUG)
 
-    # don't duplicate handlers if we already have them
     if log.handlers:
         return log
 
@@ -31,33 +33,32 @@ def setup_logging(verbose: bool = False) -> logging.Logger:
     return log
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    # simply grabs the CLI arguments
-    parser = argparse.ArgumentParser(description='Custom DNS Resolver — resolves DNS records using raw UDP')
-    parser.add_argument('domain', nargs='?', help='Domain name to resolve (e.g. google.com)')
-    parser.add_argument('-t', '--type', default='A', choices=['A', 'AAAA', 'MX', 'CNAME', 'TXT', 'NS'], help='DNS record type (default: A)')
-    parser.add_argument('-s', '--server', default='8.8.8.8', help='DNS server IP address (default: 8.8.8.8)')
-    parser.add_argument('--no-cache', action='store_true', help='Disable the local in-memory cache')
-    parser.add_argument('--timeout', type=float, default=3.0, help='Socket timeout in seconds (default: 3.0)')
-    parser.add_argument('--retries', type=int, default=3, help='Number of retry attempts (default: 3)')
-    parser.add_argument('-v', '--verbose', action='store_true', help='Enable DEBUG-level console output')
-    parser.add_argument('--batch', metavar='FILE', help='Path to a text file of domains (one per line) to resolve in bulk')
-    parser.add_argument('--show-raw', action='store_true', help='Print the raw query packet bytes (hex)')
+    parser = argparse.ArgumentParser(description='Custom UDP based DNS Protocol Resolver')
+    parser.add_argument('domain', nargs='?', help='Resolution domain target')
+    parser.add_argument('-t', '--type', default='A', choices=['A', 'AAAA', 'MX', 'CNAME', 'TXT', 'NS'], help='DNS operation class filter')
+    parser.add_argument('-s', '--server', default='8.8.8.8', help='Directs the initial resolution request to a defined IP target')
+    parser.add_argument('--no-cache', action='store_true', help='Skips the lookup action entirely')
+    parser.add_argument('--timeout', type=float, default=3.0, help='Max threshold waiting time')
+    parser.add_argument('--retries', type=int, default=3, help='Max query limits for dropped packets')
+    parser.add_argument('-v', '--verbose', action='store_true', help='Toggles stdout stream filters to show debug state')
+    parser.add_argument('--batch', metavar='FILE', help='Target a standard file stream of target queries line by line')
+    parser.add_argument('--show-raw', action='store_true', help='Display the outbound UDP wire format packet layout byte per byte in hex')
     return parser
 
 def _format_record_data(rr: dict) -> str:
-    # figures out how to display the record depending on its type
+    """
+    Parses dynamic dictionary arrays returned from DNS resolving loops and prepares generic formatting.
+    """
     rtype = rr['type']
     data = rr['data']
 
-    # standard IPs and strings
     if rtype in (1, 2, 5, 28):
         return str(data)
 
-    # MX has a preference value
     if rtype == 15:
         return f"{data['preference']} {data['exchange']}"
 
-    # cap TXT length so it doesn't break the formatting
+    # Trim to avoid extremely unreadable shell layout outputs on extended strings.
     if rtype == 16:
         text = str(data)
         return text[:57] + '...' if len(text) > 60 else text
@@ -65,7 +66,6 @@ def _format_record_data(rr: dict) -> str:
     return str(data)
 
 def format_result(result: dict) -> str:
-    # makes the output look nice and tabular
     domain = result['domain']
     rtype = result['record_type']
     from_cache = 'Yes' if result['from_cache'] else 'No'
@@ -105,15 +105,14 @@ def format_result(result: dict) -> str:
     return '\n'.join(out)
 
 def resolve_single(domain: str, args, cache, log: logging.Logger) -> bool:
-    # handles a single resolution and manages any errors that crop up
-    log.info(f"Resolving {domain} ({args.type}) via {args.server}…")
+    log.info(f"Targeting address mapping on {domain} ({args.type}) directed toward {args.server}...")
 
     if args.show_raw:
         try:
             raw_pkt, _ = build_query(domain, resolver.RECORD_TYPES[args.type])
-            log.info(f"Query packet (hex): {raw_pkt.hex()}")
+            log.info(f"Generated hex payload trace: {raw_pkt.hex()}")
         except Exception as e:
-            log.error(f"Couldn't build raw query to show: {e}")
+            log.error(f"Malformed request generation blocked payload viewing: {e}")
 
     try:
         result = resolver.resolve(
@@ -128,22 +127,20 @@ def resolve_single(domain: str, args, cache, log: logging.Logger) -> bool:
     except (DNSError, ConnectionError, ValueError, RecursionError) as e:
         log.error(str(e))
     except Exception as e:
-        log.exception(f"Something completely unexpected broke: {e}")
+        log.exception(f"Fatal unhandled breakdown thrown during runloop: {e}")
 
     return False
 
 def main():
-    # start everything
     parser = build_arg_parser()
     args = parser.parse_args()
 
     if args.batch is None and args.domain is None:
-        parser.error("You need to give a domain or pass a batch file with --batch")
+        parser.error("Lacking execution context targeting domain argument.")
 
     log = setup_logging(args.verbose)
     cache = None if args.no_cache else DNSCache()
 
-    # set up the resolver values based on what the user asked
     resolver.SOCKET_TIMEOUT = args.timeout
     resolver.MAX_RETRIES = args.retries
 
@@ -152,13 +149,12 @@ def main():
             with open(args.batch, 'r', encoding='utf-8') as fh:
                 raw_lines = fh.readlines()
         except FileNotFoundError:
-            log.error(f"Couldn't find the batch file: {args.batch}")
+            log.error(f"Supplied execution batch layout could not be located at the provided target stream: {args.batch}")
             sys.exit(1)
         except OSError as e:
-            log.error(f"Failed to read batch file: {e}")
+            log.error(f"Access context exception denied read access: {e}")
             sys.exit(1)
 
-        # grab valid lines, skipping comments
         domains = [line.strip() for line in raw_lines if line.strip() and not line.strip().startswith('#')]
 
         success = 0
@@ -167,12 +163,12 @@ def main():
                 success += 1
             print() 
 
-        print(f"Resolved {success}/{len(domains)} domains.")
+        print(f"Aggregated batch stream resolution metrics completed {success} over {len(domains)} targets.")
     else:
         resolve_single(args.domain, args, cache, log)
 
     if cache is not None:
-        log.info(f"Cache stats: {cache.stats()}")
+        log.info(f"Volatile cache status overview: {cache.stats()}")
 
 if __name__ == '__main__':
     main()
